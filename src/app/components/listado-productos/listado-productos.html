@@ -1,0 +1,26 @@
+<app-buscador
+  [categorias]="categorias"
+  (buscar)="onBuscar($event)"
+  (filtrarCategoria)="onFiltrarCategoria($event)">
+</app-buscador>
+
+<div class="container">
+  <h2 *ngIf="!isResultLoaded" class="text-center text-muted">Cargando Productos...</h2>
+
+  <div class="row g-4" *ngIf="isResultLoaded && filteredProductos.length > 0">
+    <div class="col-md-3" *ngFor="let producto of filteredProductos">
+      <div class="card h-100 shadow-sm">
+        <img [src]="producto.imagen" class="card-img-top" [alt]="producto.nombre" style="height: 200px; object-fit: cover;">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text text-muted">{{ producto.descripcion }}</p>
+          <p class="fw-bold" style="color: #2f5233;">${{ producto.precio | number: '1.2-2' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-muted my-5" *ngIf="filteredProductos.length === 0 && isResultLoaded">
+    No hay productos para mostrar con los filtros actuales.
+  </div>
+</div>

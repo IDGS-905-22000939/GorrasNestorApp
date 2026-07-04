@@ -1,0 +1,22 @@
+<div class="bg-light py-4 mb-4">
+  <div class="container">
+    <input
+      type="text"
+      class="form-control form-control-lg mb-3"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onBuscar()"
+      placeholder="Buscar productos por nombre..."
+    />
+
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <button class="btn btn-outline-dark" (click)="onFiltrarCategoria(null)">Todas</button>
+      <button
+        class="btn btn-outline-dark"
+        *ngFor="let categoria of categorias"
+        (click)="onFiltrarCategoria(categoria.idCategoria)"
+      >
+        {{ categoria.nombre }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<div class="p-5 mb-4 text-center" style="background-color: #f0e6d6;">
+  <div class="container py-4">
+    <h1 class="fw-bold" style="color: #b5482f;">Bienvenido a Nestor Caps</h1>
+    <p class="fs-5 text-muted">Gorras de calidad para cada estilo, desde deportivas hasta snapback.</p>
+    <a routerLink="/productos" class="btn btn-lg mt-2" style="background-color: #b5482f; color: white;">Explorar Productos</a>
+  </div>
+</div>
+
+<div class="container">
+  <h3 class="mb-4 fw-bold" style="color: #2f5233;">Nuestros Productos Destacados</h3>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let producto of productosDestacados">
+      <div class="card h-100 shadow-sm">
+        <img [src]="producto.imagen" class="card-img-top" [alt]="producto.nombre" style="height: 220px; object-fit: cover;">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text text-muted">{{ producto.descripcion }}</p>
+          <p class="fw-bold fs-5" style="color: #2f5233;">${{ producto.precio }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
